@@ -3,6 +3,12 @@
 site_name = "Developing Bevy games using TDD"
 site_url = "https://richelbilderbeek.github.io/bevy_tdd_book/"
 repo_url = "https://github.com/richelbilderbeek/bevy_tdd_book"
+
+# Count visitors per page with GoatCounter, see docs/javascripts/goatcounter.js
+extra_javascript = [
+  "javascripts/goatcounter.js",
+]
+
 extra_css = ["stylesheets/extra.css"]
 
 nav = [
