@@ -1,31 +1,219 @@
-/* Color Settings */
-/* https://github.com/squidfunk/mkdocs-material/blob/6b5035f5580f97532d664e3d1babf5f320e88ee9/src/assets/stylesheets/main/_colors.scss */
-/* https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/#custom-colors */
-:root > * {
-  --md-primary-fg-color: #E6E6E6;
-  --md-primary-bg-color: #1d1d20;
+/* Bevy theme
+ *
+ * A dark, game-engine look inspired by the Bevy website:
+ * charcoal backgrounds, pale blue accents, a touch of Rust orange
+ * and a faint grid, like a 2D game world.
+ *
+ * Variables: https://zensical.org/docs/setup/colors/
+ */
 
-  --md-default-fg-color: #1d1d20;
-  --md-default-bg-color: #ffffff;
+[data-md-color-scheme="slate"] {
+  --bevy-charcoal-darkest: #18181a;
+  --bevy-charcoal-dark: #1d1d20;
+  --bevy-charcoal: #232326;
+  --bevy-charcoal-light: #2e2e33;
+  --bevy-charcoal-lighter: #3b3b42;
+  --bevy-text: #ececec;
+  --bevy-text-dim: #b4b4bc;
+  --bevy-blue: #8fc1ff;
+  --bevy-blue-bright: #b8d9ff;
+  --bevy-rust: #f0883e;
 
-  --md-code-fg-color: #1d1d20;
+  --md-hue: 240;
 
-  --md-accent-fg-color: #999;
+  --md-primary-fg-color: var(--bevy-charcoal-darkest);
+  --md-primary-fg-color--light: var(--bevy-charcoal-dark);
+  --md-primary-fg-color--dark: var(--bevy-charcoal-darkest);
+  --md-primary-bg-color: var(--bevy-text);
+  --md-primary-bg-color--light: var(--bevy-text-dim);
 
-  --md-admonition-fg-color: #1d1d20;
+  --md-accent-fg-color: var(--bevy-blue-bright);
+  --md-accent-fg-color--transparent: rgba(143, 193, 255, 0.12);
 
-  --md-typeset-color: #1d1d20;
-  --md-typeset-a-color: #0645AD;
+  --md-default-bg-color: var(--bevy-charcoal);
+  --md-default-fg-color: var(--bevy-text);
+  --md-default-fg-color--light: var(--bevy-text-dim);
+  --md-default-fg-color--lighter: #8a8a94;
+  --md-default-fg-color--lightest: var(--bevy-charcoal-lighter);
 
-  --md-footer-bg-color: #E6E6E6;
-  --md-footer-fg-color: #000000;
+  --md-typeset-color: var(--bevy-text);
+  --md-typeset-a-color: var(--bevy-blue);
 
+  --md-code-bg-color: var(--bevy-charcoal-darkest);
+  --md-code-fg-color: #e2e2e6;
+  --md-code-hl-color: rgba(143, 193, 255, 0.15);
+
+  /* Rust-flavoured syntax highlighting */
+  --md-code-hl-keyword-color: #ff9e64;
+  --md-code-hl-function-color: #8fc1ff;
+  --md-code-hl-string-color: #a6d189;
+  --md-code-hl-number-color: #e5c890;
+  --md-code-hl-constant-color: #e5c890;
+  --md-code-hl-name-color: #e2e2e6;
+  --md-code-hl-operator-color: #99d1db;
+  --md-code-hl-punctuation-color: #a5adce;
+  --md-code-hl-comment-color: #7c7f93;
+  --md-code-hl-generic-color: #7c7f93;
+  --md-code-hl-variable-color: #f2cdcd;
+  --md-code-hl-special-color: #ca9ee6;
+
+  --md-footer-bg-color: var(--bevy-charcoal-darkest);
+  --md-footer-bg-color--dark: #121214;
+  --md-footer-fg-color: var(--bevy-text);
+  --md-footer-fg-color--light: var(--bevy-text-dim);
 }
 
+/* A faint grid behind the page, like a 2D game world */
+[data-md-color-scheme="slate"] body {
+  background-color: var(--bevy-charcoal);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+}
 
-/* https://github.com/squidfunk/mkdocs-material/issues/4832#issuecomment-1374891676 */
+[data-md-color-scheme="slate"] .md-main,
+[data-md-color-scheme="slate"] .md-container {
+  background: transparent;
+}
+
+/* Header and tabs: dark bar with a Rust-orange line underneath */
+.md-header,
+.md-tabs {
+  background-color: var(--bevy-charcoal-darkest);
+}
+
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--bevy-charcoal-lighter);
+}
+
+.md-tabs {
+  border-bottom: 2px solid var(--bevy-rust);
+}
+
+.md-tabs__link {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__link:hover {
+  color: var(--bevy-blue-bright);
+}
+
+.md-header__button.md-logo img {
+  height: 1.8rem;
+}
+
+/* Content area as a card floating on the grid */
+.md-content__inner {
+  background-color: rgba(29, 29, 32, 0.92);
+  border: 1px solid var(--bevy-charcoal-lighter);
+  border-radius: 12px;
+  padding: 1.2rem 2rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+/* Headings */
+.md-typeset h1 {
+  font-weight: 700;
+  color: var(--bevy-text);
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--bevy-rust), var(--bevy-blue));
+}
+
+.md-typeset h2 {
+  font-weight: 600;
+  color: var(--bevy-blue-bright);
+  border-bottom: 1px solid var(--bevy-charcoal-lighter);
+  padding-bottom: 0.2rem;
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+  color: var(--bevy-text);
+}
+
+/* Links */
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-color: rgba(143, 193, 255, 0.4);
+  text-underline-offset: 0.15em;
+}
+
+.md-typeset a:hover {
+  text-decoration-color: var(--bevy-blue-bright);
+}
+
+/* Navigation */
 .md-nav__link[for] {
   color: var(--md-default-fg-color) !important;
+}
+
+.md-nav__item .md-nav__link--active {
+  color: var(--bevy-blue-bright);
+  font-weight: 600;
+}
+
+.md-nav__title {
+  color: var(--bevy-rust) !important;
+}
+
+/* Code blocks: like an editor panel */
+.md-typeset pre > code {
+  border: 1px solid var(--bevy-charcoal-lighter);
+  border-left: 3px solid var(--bevy-rust);
+  border-radius: 6px;
+}
+
+.md-typeset :not(pre) > code {
+  background-color: var(--bevy-charcoal-light);
+  color: var(--bevy-blue-bright);
+  border-radius: 4px;
+}
+
+/* Tables */
+.md-typeset table:not([class]) {
+  background-color: var(--bevy-charcoal-dark);
+  border: 1px solid var(--bevy-charcoal-lighter);
+  border-radius: 6px;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--bevy-charcoal-light);
+  color: var(--bevy-blue-bright);
+}
+
+.md-typeset table:not([class]) tr:hover {
+  background-color: rgba(143, 193, 255, 0.05);
+}
+
+/* Admonitions */
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: var(--bevy-charcoal-dark);
+  border-radius: 6px;
+}
+
+/* Search */
+.md-search__form {
+  background-color: var(--bevy-charcoal-light);
+  border-radius: 6px;
 }
 
 /* Center Markdown Tables (requires md_in_html extension) */
@@ -38,83 +226,17 @@
   text-align: initial;
 }
 
-  .md-typeset a {
-  text-decoration: underline;
-}
-
-
-/* Markdown Header */
-/* https://github.com/squidfunk/mkdocs-material/blob/dcab57dd1cced4b77875c1aa1b53467c62709d31/src/assets/stylesheets/main/_typeset.scss */
-.md-typeset h1 {
-  font-weight: 400;
-  color: var(--md-default-fg-color);
-}
-
-.md-typeset h2 {
-  font-weight: 400;
-}
-
-.md-typeset h3 {
-  font-weight: 500;
-}
-
 /* Image align center */
 .center {
   display: block;
   margin: 0 auto;
 }
 
-
-/* Numbered chapters */
-/* From https://stackoverflow.com/a/51139662 */
-/*
-body {
-counter-reset : h2;
-    }
-
-h2 {
-counter-reset : h3;
-    }
-
-h3 {
-counter-reset : h4;
-    }
-
-h4 {
-counter-reset : h5;
-    }
-
-h5 {
-counter-reset : h6;
-    }
-
-article h2:before {
-content : counter(h2,decimal) ". ";
-counter-increment : h2;
-    }
-
-article h3:before {
-content : counter(h2,decimal) "." counter(h3,decimal) ". ";
-counter-increment : h3;
-    }
-
-article h4:before {
-content : counter(h2,decimal) "." counter(h3,decimal) "." counter(h4,decimal) ". ";
-counter-increment : h4;
-    }
-
-article h5:before {
-content : counter(h2,decimal) "." counter(h3,decimal) "." counter(h4,decimal) "." counter(h5,decimal) ". ";
-counter-increment : h5;
-    }
-
-article h6:before {
-content : counter(h2,decimal) "." counter(h3,decimal) "." counter(h4,decimal) "." counter(h5,decimal) "." counter(h6,decimal) ". ";
-counter-increment : h6;
-    }
-
-h2.nocount:before, h3.nocount:before, h4.nocount:before, h5.nocount:before, h6.nocount:before {
-content : "";
-counter-increment : none;
-    }
-*/
+@media screen and (max-width: 76.1875em) {
+  .md-content__inner {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    padding: 1rem;
+  }
+}

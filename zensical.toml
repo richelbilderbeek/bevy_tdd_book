@@ -78,9 +78,14 @@ features = [
   "content.action.view",
 ]
 
+[[project.theme.palette]]
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+
 [project.theme.font]
-text = "Lato"
-code = "JetBrains Mono"
+text = "Fira Sans"
+code = "Fira Code"
 
 [project.markdown_extensions.toc]
 toc_depth = 2
