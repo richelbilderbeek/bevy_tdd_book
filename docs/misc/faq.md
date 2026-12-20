@@ -104,7 +104,7 @@ Due to this, the first chapters do not result in a playable game yet.
   show multiple things and does not have tests.
   Compare, for example,
   [the Bevy Text2d example](https://bevyengine.org/examples/2d-rendering/text2d/)
-  with [this books 'Add text' chapter](https://github.com/richelbilderbeek/bevy_tdd_book/blob/master/docs/chapters/add_text.md)
+  with [this books 'Add text' chapter](https://github.com/richelbilderbeek/bevy_tdd_book/blob/main/docs/chapters/add_text.md)
   seem to be more focused on being pretty, over being focused.
 - [The Unofficial Bevy Cheat Book](https://github.com/bevy-cheatbook/bevy-cheatbook):
   these are code snippets alongside explanations.
