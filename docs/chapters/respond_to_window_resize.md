@@ -26,7 +26,7 @@ A trivial test, to get us to write `create_app`:
 
 ```rust
 fn test_can_create_app() {
-    create_app();
+    let _app = create_app();
 }
 ```
 
@@ -77,7 +77,7 @@ fn test_respond_to_window_resize() {
     app.update();
 
     //Resize the window
-    app.world_mut().send_event(bevy::window::WindowResized {
+    app.world_mut().write_message(bevy::window::WindowResized {
         window: Entity::PLACEHOLDER,
         width: 100.0,
         height: 100.0,
@@ -93,9 +93,9 @@ Results in:
 ```rust
 fn respond_to_window_resize(
     mut q: Query<&mut Text2d>,
-    mut resize_reader: EventReader<bevy::window::WindowResized>,
+    mut resize_reader: MessageReader<bevy::window::WindowResized>,
 ) {
-    let mut text = q.single_mut();
+    let mut text = q.single_mut().unwrap();
     for e in resize_reader.read() {
         text.0 = format!("{:.1} x {:.1}", e.width, e.height);
     }

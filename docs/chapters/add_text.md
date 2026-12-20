@@ -65,7 +65,7 @@ desired text to it. We do so using a `create_app` function:
 
 ```rust
 fn test_can_create_app_from_str() {
-    create_app(String::from("irrelevant"));
+    let _app = create_app(String::from("irrelevant"));
 }
 ```
 
@@ -158,9 +158,9 @@ fn add_text(mut commands: Commands, str: &String) {
 ```
 
 Most of this function is similar to adding a `Sprite`.
-It may come as a surprise that the `text` field is more than just
-a `String`: a `Text` contains multiple `TextSection`s,
-of which each `TextSection` can have its own text and style.
+A `Text2d` is a simple Bevy component: it only contains a `String`.
+The style of the text, such as its font and color,
+is stored in other components (such as `TextFont` and `TextColor`).
 
 ## 2.6.7. :red_circle: Fourth test: an `App` has the correct text
 

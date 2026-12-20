@@ -87,9 +87,13 @@ The `create_app` function is similar to earlier versions:
 pub fn create_app(initial_camera_scale: f32) -> App {
     let mut app = App::new();
     let add_camera_fn = move |mut commands: Commands| {
-        let mut bundle = Camera2d::default();
-        bundle.projection.scale = initial_camera_scale;
-        commands.spawn(bundle);
+        commands.spawn((
+            Camera2d,
+            Projection::Orthographic(OrthographicProjection {
+                scale: initial_camera_scale,
+                ..OrthographicProjection::default_2d()
+            }),
+        ));
     };
     app.add_systems(Startup, add_camera_fn);
     app
@@ -103,7 +107,16 @@ Using a dedicated `add_camera` function could be considered
 better readable and clearer (hence, used more often in this book),
 it is useful to at least having seen the same approach with a local closure.
 
-Using a
+The camera itself is created as an entity with two components:
+
+- `Camera2d`: makes the entity a 2D camera
+- `Projection::Orthographic(OrthographicProjection { ... })`: sets
+  how the camera projects the game world on the screen.
+  An orthographic projection is the projection used by 2D cameras:
+  objects far away are as big as objects close by.
+  We set the `scale` field to our desired camera scale and
+  use `..OrthographicProjection::default_2d()` to keep
+  all other fields at the values a 2D camera uses by default
 
 ![The Bevy `Camera2d` documentation](bevy_doc_camera2d.png)
 
@@ -111,15 +124,23 @@ Writing the `get_camera_scale` is also similar to earlier functions:
 
 ```rust
 fn get_camera_scale(app: &mut App) -> f32 {
-    let mut query = app.world_mut().query::<&OrthographicProjection>();
-    let projection = query.single(app.world());
+    let mut query = app.world_mut().query::<&Projection>();
+    let projection = query.single(app.world()).unwrap();
+    let Projection::Orthographic(projection) = projection else {
+        panic!("The camera must have an orthographic projection");
+    };
     projection.scale
 }
 ```
 
-Here, we query for the same `projection` field of a `Camera2d`
-of data type `OrthographicProjection` as we've used in the `create_app`
-function.
+Here, we query for the same `Projection` component
+as we've used in the `create_app` function.
+A `Projection` can be one of multiple types of projections,
+of which we expect it to be an orthographic projection.
+The line starting with `let Projection::Orthographic(projection) = projection`
+gets the `OrthographicProjection` out of the `Projection`.
+If the camera would have any other type of projection,
+the `else` part is run, which panics with a helpful error message.
 
 ## 2.7.5. :red_circle: Third tests
 

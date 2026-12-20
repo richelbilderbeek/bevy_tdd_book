@@ -178,14 +178,14 @@ If you want to use dynamic linking, to a `Cargo.toml` file, change:
 
 ```text
 [dependencies]
-bevy = { version = "0.14.0" }
+bevy = { version = "0.20.1" }
 ```
 
 to
 
 ```text
 [dependencies]
-bevy = { version = "0.14.0", features = ["dynamic_linking"] }
+bevy = { version = "0.20.1", features = ["dynamic_linking"] }
 ```
 
 ## About the author

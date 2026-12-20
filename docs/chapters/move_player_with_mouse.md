@@ -60,7 +60,7 @@ fn test_player_responds_to_mouse_move() {
     assert_eq!(get_player_position(&mut app), Vec2::new(0.0, 0.0));
 
     // Move the mouse
-    app.world_mut().send_event(bevy::input::mouse::MouseMotion {
+    app.world_mut().write_message(bevy::input::mouse::MouseMotion {
         delta: Vec2::new(100.0, 100.0),
     });
 
@@ -124,11 +124,12 @@ fn test_player_responds_to_mouse_wheel_turn() {
     assert_eq!(get_player_size(&mut app), Vec2::new(64.0, 32.0));
 
     // Scroll the mouse
-    app.world_mut().send_event(bevy::input::mouse::MouseWheel {
+    app.world_mut().write_message(bevy::input::mouse::MouseWheel {
         unit: bevy::input::mouse::MouseScrollUnit::Line,
         x: 10.0,
         y: 10.0,
         window: Entity::PLACEHOLDER,
+        phase: bevy::input::touch::TouchPhase::Moved,
     });
     app.update();
 

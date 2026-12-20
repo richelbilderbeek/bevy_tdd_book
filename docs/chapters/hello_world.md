@@ -61,16 +61,21 @@ i.e. it does not crash:
 ```rust
 #[test]
 fn test_can_create_app() {
-    create_app();
+    let _app = create_app();
 }
 ```
 
-The test is the line `create_app();`, the rest is scaffolding:
+The test is the line `let _app = create_app();`, the rest is scaffolding:
 
 - `#[test]` indicates that the next function must be run when running all tests
 - `fn test_can_create_app() {` and `}` indicate the name, start and end of
   a function called `test_can_create_app`
-- `create_app();` calls a function called `create_app`.
+- `let _app = create_app();` calls a function called `create_app`
+  and stores its result in a variable called `_app`.
+  The underscore at the start of `_app` tells the Rust compiler
+  that we know we do not use this variable.
+  Without storing the result, the Rust compiler would warn us
+  that we ignore the `App` that `create_app` gives us.
 
 This test will break the code, as the function `create_app` does not exist yet,
 so the Rust compiler will give an error message.

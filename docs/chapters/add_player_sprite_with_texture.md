@@ -95,7 +95,7 @@ exactly the same implementation as `get_player_size` in the previous chapter:
 ```rust
 fn get_player_scale(app: &mut App) -> Vec2 {
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
-    let (transform, _) = query.single(app.world());
+    let (transform, _) = query.single(app.world()).unwrap();
     assert_eq!(transform.scale.z, 1.0); // 2D
     transform.scale.xy()
 }
@@ -130,21 +130,22 @@ we know:
 ```rust
 fn get_player_has_texture(app: &mut App) -> bool {
     let mut query = app.world_mut().query::<(&Sprite, &Player)>();
-    let (sprite, _) = query.single(app.world());
+    let (sprite, _) = query.single(app.world()).unwrap();
     sprite.image.is_strong()
 }
 ```
 
 There are two new elements:
 
-- `&Handle<Image>`: this reads as 'a handle to an image'.
-  This data type is chosen from
+- `sprite.image`: this is a `Handle<Image>`,
+  which reads as 'a handle to an image'.
+  This data type is shown in
   [the Bevy documentation of `Sprite`](https://docs.rs/bevy/latest/bevy/prelude/struct.Sprite.html)
   (see below),
-  as it is the data type of the `Sprite` field called `texture`.
+  as it is the data type of the `Sprite` field called `image`.
   A 'handle to an image' is a lightweight way to work with images, similar
   to the Rust `box` class: both can be copied and cloned and ... empty
-- `handle.is_strong()` determines if the handle indeed refers to an image
+- `sprite.image.is_strong()` determines if the handle indeed refers to an image
   that is actually (being) loaded
 
 ![Part of the Bevy Sprite documentation](bevy_doc_sprite.png)
@@ -224,7 +225,7 @@ A `Res` is a unique Bevy resource, in this case of type `AssetServer`:
 a structure for assets.
 
 The creation of the player's `Sprite` is similar too, except for
-`texture: asset_server.load("bevy_bird_dark.png")`, where a texture is
+`Sprite::from_image(asset_server.load("bevy_bird_dark.png"))`, where a texture is
 loaded from file by the assets server. For this to work, that file (in this
 case, `bevy_bird_dark.png`) must be present in the `assets` folder
 of the Rust project.

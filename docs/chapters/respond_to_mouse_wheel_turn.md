@@ -26,7 +26,7 @@ A trivial test, to get us to write `create_app`:
 ```rust
 #[test]
 fn test_can_create_app() {
-    create_app();
+    let _app = create_app();
 }
 ```
 
@@ -73,11 +73,12 @@ fn test_player_responds_to_mouse_wheel_turn() {
     assert_eq!(Vec2::new(0.0, 0.0), get_player_position(&mut app));
 
     // Scroll the mouse
-    app.world_mut().send_event(bevy::input::mouse::MouseWheel {
+    app.world_mut().write_message(bevy::input::mouse::MouseWheel {
         unit: bevy::input::mouse::MouseScrollUnit::Line,
         x: 10.0,
         y: 10.0,
         window: Entity::PLACEHOLDER,
+        phase: bevy::input::touch::TouchPhase::Moved,
     });
     app.update();
 

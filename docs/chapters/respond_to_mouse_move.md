@@ -63,7 +63,7 @@ fn test_player_responds_to_mouse_move() {
     assert_eq!(get_player_position(&mut app), Vec2::new(0.0, 0.0));
 
     // Move the mouse
-    app.world_mut().send_event(bevy::input::mouse::MouseMotion {
+    app.world_mut().write_message(bevy::input::mouse::MouseMotion {
         delta: Vec2::new(100.0, 100.0),
     });
 
@@ -96,10 +96,10 @@ pub fn create_app() -> App {
 
 fn respond_to_mouse_move(
     mut query: Query<&mut Transform, With<Player>>,
-    mut mouse_motion_event: EventReader<MouseMotion>,
+    mut mouse_motion_event: MessageReader<MouseMotion>,
 ) {
     for event in mouse_motion_event.read() {
-        let mut player_position = query.single_mut();
+        let mut player_position = query.single_mut().unwrap();
         player_position.translation.x += event.delta.x / 20.0;
         player_position.translation.y -= event.delta.y / 20.0;
     }

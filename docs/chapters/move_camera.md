@@ -19,7 +19,7 @@ This chapter introduces nothing new.
 ```rust
 fn test_can_create_app_with_a_velocity() {
     let velocity = Vec2::new(0.2, 0.1);
-    create_app(velocity);
+    let _app = create_app(velocity);
 }
 ```
 

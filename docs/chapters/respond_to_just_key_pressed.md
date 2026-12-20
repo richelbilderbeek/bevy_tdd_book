@@ -67,11 +67,13 @@ fn test_player_responds_to_just_key_press() {
 
     // Press the Enter button, thanks kristoff3r
     app.world_mut()
-        .send_event(bevy::input::keyboard::KeyboardInput {
+        .write_message(bevy::input::keyboard::KeyboardInput {
             key_code: KeyCode::Space,
             logical_key: Key::Space,
             state: bevy::input::ButtonState::Pressed,
+            text: None,
             window: Entity::PLACEHOLDER,
+            repeat: false,
         });
 
     app.update();

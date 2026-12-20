@@ -40,7 +40,7 @@ function:
 fn test_can_create_app() {
     let initial_player_position = Vec2::new(0.0, 0.0);
     let initial_player_size = Vec2::new(64.0, 32.0);
-    create_app(initial_player_position, initial_player_size);
+    let _app = create_app(initial_player_position, initial_player_size);
 }
 ```
 
@@ -156,12 +156,10 @@ is done in the `add_player` function:
 ```rust
 fn add_player(mut commands: Commands, initial_player_position: Vec2, initial_player_size: Vec2) {
     commands.spawn((
-        Sprite {
-            transform: Transform {
-                translation: Vec2::extend(initial_player_position, 0.0),
-                scale: Vec2::extend(initial_player_size, 1.0),
-                ..default()
-            },
+        Sprite::default(),
+        Transform {
+            translation: Vec2::extend(initial_player_position, 0.0),
+            scale: Vec2::extend(initial_player_size, 1.0),
             ..default()
         },
         Player,
@@ -171,15 +169,15 @@ fn add_player(mut commands: Commands, initial_player_position: Vec2, initial_pla
 
 Here I unpack `add_player`:
 
-- `commands.spawn((...,...))`: adds a new entity that is a tuple of two things
-- `Sprite { ... }`: adds a Bevy `Sprite`
+- `commands.spawn((...,...,...))`: adds a new entity that is a tuple of three things
+- `Sprite::default()`: adds a Bevy `Sprite`, with all fields at default values
 
 ![Part of the Bevy Sprite documentation](bevy_doc_sprite.png)
 
 > Part of [the Bevy Sprite documentation](https://docs.rs/bevy/latest/bevy/sprite/struct.Sprite.html)
 
-- `transform: Transform { ... }, ..default()`: initialize the `transform` field
-  of the `Sprite`, leave the rest at default values
+- `Transform { ... }`: adds a Bevy `Transform` component,
+  which determines where the `Sprite` is shown and how big it is
 - `translation: ..., scale: ..., ..default()`:
   initialize the `translation` and `scale` fields with particular value,
   keeping the others at default values. A translation is a relative (3D)
@@ -220,7 +218,7 @@ position from the complex thing we added:
 ```rust
 fn get_player_position(app: &mut App) -> Vec2 {
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
-    let (transform, _) = query.single(app.world());
+    let (transform, _) = query.single(app.world()).unwrap();
     assert_eq!(transform.translation.z, 0.0); // 2D
     transform.translation.xy()
 }
@@ -231,7 +229,7 @@ The function is now a bit more complex.
 The query now has `(&Transform, &Player)` tuple in its template arguments.
 The English, the query would read as: 'let me ask for all entities
 that have both a `Transform` and a `Player` component'.
-The `Transform` component is one of the 7-9 components of a `Sprite`,
+The `Transform` component is the component we added next to the `Sprite`,
 which we will need to get the `translate` field of.
 The `Player` component is our own marker component, that now actually
 marks something: it marks which `Transform` belongs to the player.
@@ -241,6 +239,11 @@ only for `Transform`, as there will be more `Transform`s in our application.
 
 As we asked for a query matching the tuple `(&Transform, &Player)`,
 our (single, thanks to `single`) result will be of the same type.
+Well, nearly: `single` gives us a `Result`, as there may be zero
+or more than one entity that matches our query.
+In a test, it is fine to call `unwrap` on that `Result`:
+if there is not exactly one player, our test will fail,
+which is what we want.
 Of that tuple, we only keep the `Transform` and ignore the (empty) `Player`.
 
 Of the `Transform`, we assume that the z coordinate is zero:
@@ -279,7 +282,7 @@ The fix is nearly identical to the previous one:
 ```rust
 fn get_player_size(app: &mut App) -> Vec2 {
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
-    let (transform, _) = query.single(app.world());
+    let (transform, _) = query.single(app.world()).unwrap();
     assert_eq!(transform.scale.z, 1.0); // 2D
     transform.scale.xy()
 }
