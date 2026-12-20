@@ -240,3 +240,14 @@
     padding: 1rem;
   }
 }
+
+/* GitHub repo link (name, version, stars, forks) at the top-right */
+.md-header .md-source,
+.md-header .md-source__repository,
+.md-header .md-source__facts,
+.md-header .md-source__fact,
+.md-header .md-source__icon svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  opacity: 1;
+}
