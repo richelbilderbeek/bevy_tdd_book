@@ -205,11 +205,12 @@ Here is the `create_app` function:
 pub fn create_app() -> App {
     let mut app = App::new();
     app.add_systems(Startup, add_player);
+    app.update();
     app
 }
 ```
 
-The new line introduces us to the Bevy `System`
+The `add_systems` line introduces us to the Bevy `System`
 and reads as 'in the startup phase, run the `add_player` function'.
 
 In Bevy, a 'system' is -loosely phrased- 'something that works on the world'.
@@ -222,7 +223,9 @@ should be run at startup.
 
 Our `create_app` functions adds a system, called `add_player`,
 that is run at the startup phase of the application,
-then returns our `App`.
+then updates our `App` and returns it.
+Following the decision strategy of this book,
+the `app.update()` is put in `create_app`, as it can be put there.
 
 Here is the `add_player` function:
 

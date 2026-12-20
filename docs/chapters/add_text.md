@@ -26,12 +26,14 @@ of texts to be zero:
 ```rust
 fn test_empty_app_has_text() {
     let mut app = App::new();
+    app.update();
     assert_eq!(count_n_texts(&mut app), 0);
 }
 ```
 
 Like in earlier chapters, we already make `App` mutable,
-as querying requires the `App` to be so.
+as querying requires the `App` to be so,
+and we call `app.update()` before testing.
 
 ## 2.6.2. :green_circle: First fix
 

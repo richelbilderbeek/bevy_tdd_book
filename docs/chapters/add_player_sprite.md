@@ -80,10 +80,12 @@ Here is the code:
 ```rust
 fn test_empty_app_has_no_players() {
     let mut app = App::new();
+    app.update();
     assert_eq!(count_n_players(&mut app), 0);
 }
 ```
 
+As always, we call `app.update()` before testing.
 This is the last time I will repeat tests that are identical
 to earlier chapters: it is not worth the space in a book.
 
@@ -217,6 +219,7 @@ position from the complex thing we added:
 
 ```rust
 fn get_player_position(app: &mut App) -> Vec2 {
+    assert_eq!(count_n_players(app), 1);
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
     let (transform, _) = query.single(app.world()).unwrap();
     assert_eq!(transform.translation.z, 0.0); // 2D
@@ -225,6 +228,10 @@ fn get_player_position(app: &mut App) -> Vec2 {
 ```
 
 The function is now a bit more complex.
+
+The first line asserts that there is exactly one player.
+If this assert goes off, it is a reminder to call `app.update()`
+before calling this function.
 
 The query now has `(&Transform, &Player)` tuple in its template arguments.
 The English, the query would read as: 'let me ask for all entities

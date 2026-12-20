@@ -33,12 +33,14 @@ forcing us to write `create_app`, `count_n_players` and
 the `Player` component:
 
 ```rust
+#[test]
 fn test_empty_app_has_no_players() {
     let mut app = App::new();
     app.update();
     assert_eq!(count_n_players(&mut app), 0);
 }
 
+#[test]
 fn test_our_app_has_a_player() {
     let mut app = create_app();
     app.update();
@@ -159,8 +161,8 @@ pub fn create_app() -> App {
     let mut app = App::new();
 
     if cfg!(test) {
-        app.add_plugins(AssetPlugin::default());
         app.add_plugins(TaskPoolPlugin::default());
+        app.add_plugins(AssetPlugin::default());
         app.init_asset::<bevy::image::Image>();
     }
     app.add_systems(Startup, add_player);
@@ -174,8 +176,8 @@ The `if` statement and its body are new, I unpack it here:
 - `if cfg!(test) { ... }` is read as 'when running tests, run the code
   between curly brackets'. This means that this code is ignored when
   running our game from the `main` function
-- `app.add_plugins(AssetPlugin::default())`: add the default `AssetPlugin`
 - `app.add_plugins(TaskPoolPlugin::default())`: add the default `TaskPoolPlugin`
+- `app.add_plugins(AssetPlugin::default())`: add the default `AssetPlugin`
 - `app.init_asset::<bevy::render::texture::Image>()`: initialize the `Image`
   asset
 
@@ -232,7 +234,7 @@ of the Rust project.
 
 ## 2.5.6. `main.rs`
 
-The `main` function has not changed at all:
+The `main` function has only gained two assertions:
 
 ```rust
 fn main() {
@@ -241,10 +243,18 @@ fn main() {
         commands.spawn(Camera2d);
     };
     app.add_systems(Startup, add_camera_fn);
+
+    assert!(!app.is_plugin_added::<AssetPlugin>());
     app.add_plugins(DefaultPlugins);
+    assert!(app.is_plugin_added::<AssetPlugin>());
+
     app.run();
 }
 ```
+
+The two assertions document our assumptions about the `AssetPlugin`:
+before adding the default plugins, the `AssetPlugin` is absent,
+after adding the default plugins, the `AssetPlugin` is present.
 
 The reason why we did not add `app.update()` to the `create_app` function
 is because of that we add the default plugins here.

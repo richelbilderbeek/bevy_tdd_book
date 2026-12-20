@@ -94,6 +94,8 @@ pub fn create_app() -> App {
     app
 }
 
+// ...
+
 fn respond_to_mouse_move(
     mut query: Query<&mut Transform, With<Player>>,
     mut mouse_motion_event: MessageReader<MouseMotion>,

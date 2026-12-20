@@ -86,6 +86,7 @@ The `create_app` function is similar to earlier versions:
 ```rust
 pub fn create_app(initial_camera_scale: f32) -> App {
     let mut app = App::new();
+    app.add_systems(Startup, add_player);
     let add_camera_fn = move |mut commands: Commands| {
         commands.spawn((
             Camera2d,
@@ -96,9 +97,15 @@ pub fn create_app(initial_camera_scale: f32) -> App {
         ));
     };
     app.add_systems(Startup, add_camera_fn);
+    app.update();
     app
 }
 ```
+
+This `create_app` function already adds a player,
+which is done in the third test of this chapter.
+As in earlier chapters, `create_app` ends with an `app.update()`,
+so that our tests do not need to do so.
 
 One difference is the use of a local closure: instead of writing
 a new function called -for example- `add_camera`, the things that

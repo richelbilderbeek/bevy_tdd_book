@@ -81,10 +81,19 @@ fn main() {
         commands.spawn(Camera2d);
     };
     app.add_systems(Startup, add_camera_fn);
+
+    assert!(!app.is_plugin_added::<InputPlugin>());
     app.add_plugins(DefaultPlugins);
+    assert!(app.is_plugin_added::<InputPlugin>());
+
     app.run();
 }
 ```
+
+The two assertions document our assumptions about the `InputPlugin`:
+it is only added to our `App` in a test build, so the `main` function
+does not have it before adding the default plugins.
+After adding the default plugins, the `InputPlugin` is present.
 
 ![The App in action](respond_to_key_press.png)
 
