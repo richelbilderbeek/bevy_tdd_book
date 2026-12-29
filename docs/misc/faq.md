@@ -148,6 +148,21 @@ Following a consistent coding style improves software quality `[Fang, 2001]`.
 
 ## Technical
 
+### Why ECS?
+
+Bevy uses an Entity Component System ('ECS').
+According to [the Bevy ECS guide](https://github.com/bevyengine/bevy/blob/main/examples/ecs/ecs_guide.rs),
+there are three reasons to do so:
+
+- Data oriented: it is the data that determines what a program does
+- Clean architecture: the parts of a program depend little on each other,
+  without the need for deep inheritance hierarchies
+- High performance: systems can run in parallel
+  and the data is stored in a way that is friendly to the CPU cache
+
+For Test-Driven Development, the loose coupling is especially useful:
+a test can create an `App` with only the parts that it needs.
+
 ### How is code tested to work?
 
 The CI script 'Check chapters' checks if each line in the chapters can
